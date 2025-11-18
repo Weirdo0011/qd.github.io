@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>随机数据生成器</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF',
+            secondary: '#36BFFA',
+            neutral: '#F2F3F5',
+            dark: '#1D2129',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .btn-primary {
+        @apply bg-primary hover:bg-primary/90 text-white font-medium py-3 px-6 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5;
+      }
+      .input-field {
+        @apply w-full px-10 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300;
+      }
+      .result-card {
+        @apply bg-white rounded-xl shadow-md p-5 mt-6 transition-all duration-500 hover:shadow-lg;
+      }
+      .result-value {
+        @apply text-dark font-semibold text-lg;
+      }
+      .animated-bg {
+        background-size: 400% 400%;
+        animation: gradient 15s ease infinite;
+      }
+      @keyframes gradient {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen animated-bg font-sans">
+  <div class="container mx-auto px-4 py-8 max-w-md">
+    <div class="text-center mb-8">
+      <h1 class="text-[clamp(1.8rem,5vw,2.5rem)] font-bold text-dark mb-2">
+        <i class="fa fa-random text-primary mr-2"></i>随机数据生成器
+      </h1>
+      <p class="text-gray-600">输入一个数值，生成符合条件的随机数据</p>
+    </div>
+    
+    <div class="bg-white rounded-2xl shadow-xl p-6 transform transition-all duration-500 hover:shadow-2xl">
+      <div class="mb-6">
+        <label for="inputValue" class="block text-gray-700 font-medium mb-2">输入数值:</label>
+        <div class="relative">
+          <span class="absolute inset-y-0 left-3 flex items-center text-gray-500">
+            <i class="fa fa-calculator text-lg"></i>
+          </span>
+          <input type="number" id="inputValue" step="any" placeholder="请输入一个数字" 
+                 class="input-field pl-10" />
+        </div>
+      </div>
+      
+      <button id="generateButton" class="btn-primary w-full flex justify-center items-center">
+        <i class="fa fa-refresh mr-2"></i> 开始生成
+      </button>
+      
+      <div id="outputResult" class="result-card hidden">
+        <h3 class="text-lg font-semibold text-primary mb-4 flex items-center">
+          <i class="fa fa-bar-chart mr-2"></i>生成结果
+        </h3>
+        <div id="resultContent" class="space-y-3 text-gray-800">
+          <div class="result-value" id="randomValues"></div>
+          <div class="flex justify-between items-center pt-3 border-t border-gray-100">
+            <span class="text-gray-600">平均值:</span>
+            <span class="result-value" id="averageValue"></span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-gray-600">大小差:</span>
+            <span class="result-value" id="diffValue"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="mt-8 text-center text-gray-500 text-sm">
+      <p>© 2025 随机数据生成器 | 优化版</p>
+    </div>
+  </div>
+
+  <script>
+    function generateRandomData(qdd) {
+      let qd = qdd - (Math.floor(Math.random() * (48 - 40 + 1) + 40) / 100);
+      let megaPascal = qd / 0.625;
+      let megaPascalLoop = megaPascal;
+      let dataArray = [];
+
+      // 生成78个数据点
+      for (let i = 0; i < 78; i++) {
+        megaPascalLoop += 0.02;
+        let dataStrength = (Math.round(megaPascalLoop * 0.625 * 100) / 100).toFixed(2);
+        dataArray.push(dataStrength);
+      }
+
+      if (dataArray.length === 0 || dataArray.length < 78) {
+        return 0;
+      }
+
+      // 从不同区间随机选取6个值
+      let results = [
+        (Math.round(parseFloat(dataArray[Math.floor(Math.random() * (9 - 1 + 1) + 1) - 1]) * 10) / 10).toFixed(1),
+        (Math.round(parseFloat(dataArray[Math.floor(Math.random() * (26 - 10 + 1) + 10) - 1]) * 10) / 10).toFixed(1),
+        (Math.round(parseFloat(dataArray[Math.floor(Math.random() * (37 - 10 + 1) + 10) - 1]) * 10) / 10).toFixed(1),
+        (Math.round(parseFloat(dataArray[Math.floor(Math.random() * (52 - 38 + 1) + 38) - 1]) * 10) / 10).toFixed(1),
+        (Math.round(parseFloat(dataArray[Math.floor(Math.random() * (65 - 52 + 1) + 52) - 1]) * 10) / 10).toFixed(1),
+        (Math.round(parseFloat(dataArray[Math.floor(Math.random() * (78 - 66 + 1) + 66) - 1]) * 10) / 10).toFixed(1)
+      ];
+
+      // 检查重复值
+      let uniqueResults = [...new Set(results)];
+      if (uniqueResults.length <= (Math.random() > 0.5 ? 5 : 6)) {
+        return 0;
+      }
+
+      let diff = parseFloat(results[5]) - parseFloat(results[0]);
+      if (diff < 0.7) {
+        return 0;
+      }
+
+      // 打乱数组
+      let shuffled = [...results].sort(() => Math.random() - 0.5);
+      let sum = shuffled.reduce((acc, val) => acc + parseFloat(val), 0);
+
+      if (Math.round((sum / 6) * 10) / 10 > qdd) {
+        return 0;
+      }
+
+      return {
+        values: shuffled,
+        average: (sum / 6).toFixed(2),
+        diff: diff.toFixed(2),
+        returnCode: 6
+      };
+    }
+
+    document.getElementById('generateButton').addEventListener('click', function() {
+      const inputValue = parseFloat(document.getElementById('inputValue').value);
+      if (isNaN(inputValue)) {
+        alert('请输入有效的数字');
+        return;
+      }
+
+      // 显示加载状态
+      this.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i> 生成中...';
+      this.disabled = true;
+      document.getElementById('outputResult').classList.add('hidden');
+
+      // 使用 setTimeout 模拟异步操作，避免UI阻塞
+      setTimeout(() => {
+        let result;
+        let attempts = 0;
+        const maxAttempts = 1000; // 设置最大尝试次数，避免无限循环
+
+        do {
+          result = generateRandomData(inputValue);
+          attempts++;
+          if (attempts >= maxAttempts) {
+            alert('生成失败，已达到最大尝试次数');
+            this.innerHTML = '<i class="fa fa-refresh mr-2"></i> 开始生成';
+            this.disabled = false;
+            return;
+          }
+        } while (!result || result.returnCode!== 6);
+
+        // 更新结果显示
+        document.getElementById('randomValues').textContent = result.values.join('  ');
+        document.getElementById('averageValue').textContent = result.average;
+        document.getElementById('diffValue').textContent = result.diff;
+        document.getElementById('outputResult').classList.remove('hidden');
+
+        // 添加结果出现的动画
+        document.getElementById('outputResult').classList.add('animate-fadeIn');
+
+        // 恢复按钮状态
+        this.innerHTML = '<i class="fa fa-refresh mr-2"></i> 开始生成';
+        this.disabled = false;
+      }, 100);
+    });
+  </script>
+</body>
+</html>
